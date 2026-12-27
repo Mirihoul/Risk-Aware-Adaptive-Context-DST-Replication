@@ -3,11 +3,15 @@ message: "Please cite this replication package when using the software or result
 type: software
 title: "Risk-Aware Adaptive Context Selection for Spoken Dialogue State Tracking — Replication Package"
 authors:
-  - family-names: "Tchaugo Mirihoul"
-    given-names: "Narelle Felicia"
+  - family-names: "Saoungoumi Sourpele"
+    given-names: "Rodrigue"
     affiliation: "University of Garoua, Cameroon"
   - family-names: "Bitjoka"
     given-names: "Laurent"
+    affiliation: "University of Garoua, Cameroon"
+  - family-names: "Tchaugo Mirihoul"
+    given-names: "Narelle Felicia"
+    affiliation: "University of Garoua, Cameroon"
 repository-code: "https://github.com/Mirihoul/Risk-Aware-Adaptive-Context-DST-Replication"
 abstract: "Replication scripts, dialogue partition identifiers, fitted Random Forest selectors and evaluation results for adaptive history selection in spoken dialogue state tracking on SpokenWOZ."
 keywords:
