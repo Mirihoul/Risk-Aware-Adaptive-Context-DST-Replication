@@ -177,18 +177,15 @@ The oracle values in Section 4.2 are checked against `results/06_oracle_diagnost
 
 ## 8. Data Availability and Licensing
 
-The original SpokenWOZ dataset is distributed under
-the Creative Commons Attribution-NonCommercial 4.0
-International license (CC BY-NC 4.0).
+The collection and experimental artifacts are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Individual components have separate terms.
 
-Users should obtain the original dataset directly
-from its official source.
+| Component | License |
+| --- | --- |
+| Original Python code, requirements.txt and .gitignore | MIT |
+| Original Markdown documentation | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| CSV and JSON data, partition identifiers, scores, evaluation tables, fitted Random Forest files and calibrated policy | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 
-The base FLAN-T5-small model is available under
-the Apache 2.0 license.
-
-The distribution of derived artifacts is subject
-to the applicable licensing and privacy conditions.
+See [LICENSE.md](LICENSE.md) for scope, attribution and the MIT notice. See [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md) for the original SpokenWOZ source and third-party terms.
 
 ## 9. Limitations
 
