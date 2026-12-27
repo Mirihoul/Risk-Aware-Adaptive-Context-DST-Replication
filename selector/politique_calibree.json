@@ -1,0 +1,23 @@
+{
+  "budgets": [
+    "B0",
+    "B1",
+    "B2",
+    "B4",
+    "BFULL"
+  ],
+  "seuil_commun": 0.08,
+  "tolerance_pertes_par_tour": 0.005,
+  "maximum_pertes_calibration": 9,
+  "regle": "Minimum de tokens parmi les budgets de score <= seuil et moins co\u00fbteux que BFULL ; sinon BFULL.",
+  "calibration_tours": 1884,
+  "resultats_calibration": {
+    "seuil": 0.08,
+    "pertes": 9,
+    "gains": 4,
+    "JGA_V3 (%)": 27.9723991507431,
+    "reduction_tokens (%)": 26.038488432189222,
+    "tokens_total": 608204
+  },
+  "test_final_effectue": false
+}

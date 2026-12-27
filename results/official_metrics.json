@@ -1,0 +1,49 @@
+{
+  "tours": 17782,
+  "dialogues": 1000,
+  "seuil": 0.08,
+  "JGA_BFULL_pct": 27.449105837363625,
+  "JGA_adaptatif_pct": 27.04420200202452,
+  "ecart_JGA_points": -0.40490383533910435,
+  "reussites_perdues": 109,
+  "reussites_gagnees": 37,
+  "pertes_sur_tous_les_tours_pct": 0.6129794173883703,
+  "reussites_BFULL_preservees_pct": 97.76685105511166,
+  "reduction_tokens_pct": 25.853873611104383,
+  "deux_systemes_incorrects": 12864,
+  "split": "SpokenWOZ-Test-Text-Fixed",
+  "budget_counts": {
+    "B0": 3883,
+    "B1": 847,
+    "B2": 744,
+    "B4": 1050,
+    "BFULL": 11258
+  },
+  "paired_bootstrap_estimate_low95_high95": {
+    "JGA_BFULL_pct": [
+      27.449105837363625,
+      26.048788132814494,
+      28.854610565105684
+    ],
+    "JGA_adaptatif_pct": [
+      27.04420200202452,
+      25.707392713152075,
+      28.406286272854764
+    ],
+    "ecart_JGA_points": [
+      -0.40490383533910695,
+      -0.6053641078810136,
+      -0.2232959088478518
+    ],
+    "gross_loss_pct": [
+      0.6129794173883703,
+      0.4386285811864208,
+      0.81025397261628
+    ],
+    "input_token_saving_pct": [
+      25.853873611104383,
+      23.9162261212253,
+      27.711080181723272
+    ]
+  }
+}

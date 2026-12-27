@@ -1,0 +1,25 @@
+{
+  "forests": {
+    "detecteur_B0.joblib": {
+      "bytes": 12800257,
+      "sha256": "b9d2f770baf3206e6c4eb1f0dbc5d50942cb73fa6ac915589927cbe1fbb08b1a"
+    },
+    "detecteur_B1.joblib": {
+      "bytes": 10787137,
+      "sha256": "77aeaeb836822a295f71b72bc45c1505acb833f19015dba70371d004c4d0bacc"
+    },
+    "detecteur_B2.joblib": {
+      "bytes": 9334497,
+      "sha256": "6a219c8d037fe243e092bb70237e864e17389e81993670e3f7964fc5dc705c03"
+    },
+    "detecteur_B4.joblib": {
+      "bytes": 6683617,
+      "sha256": "84a28e605f4b012d6fceec17a460e1a5d532ceb6fed99959963017edcc3d76af"
+    }
+  },
+  "checkpoint": {
+    "file": "checkpoint-12288/model.safetensors",
+    "source": "SHA-256 recorded in evaluation_dst_asr/predictions/configuration.json, not independently rehashed",
+    "sha256": "126b82fe03cad86d75270c317fcdf688cfe7516e2d945da652fce91d39ce7248"
+  }
+}

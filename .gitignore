@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pkl
+*.arrow
+*.safetensors
+*.pt
+*.wav
+*.mp3
+*.zip
+.env*
+.venv/
+data/
+checkpoints/

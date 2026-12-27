@@ -1,0 +1,4 @@
+# CPU verification of results/verify.py with Python 3.12.
+# These versions describe the verification environment.
+numpy==2.3.5
+pandas==2.2.3

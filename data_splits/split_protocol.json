@@ -1,0 +1,16 @@
+{
+    "dataset": "ssz1111/SpokenWOZ-Train-Text",
+    "revision": "d3aad10f2e5a37e7e1e84375f0db368b5872a044",
+    "random_seed": 42,
+    "total_dialogues": 4700,
+    "official_test_used": false,
+    "internal_test_sha256": "1d019a731a48750d16d962e05826a3414f0c2aca793f4636061d7f91f921f34b",
+    "partition_sizes": {
+        "dst_training": 3700,
+        "dst_validation": 100,
+        "selector_training": 300,
+        "selector_calibration": 100,
+        "internal_test": 500
+    },
+    "tokenized_training_verified": false
+}
