@@ -54,7 +54,8 @@ def main():
                         ("official", official["budget_counts"])]:
         for b in ["B0","B1","B2","B4","BFULL"]:
             print("T10", split, b, freq[b], f"{100*freq[b]/sum(freq.values()):.2f}%")
-    print("Official intervals and savings are reported aggregates. No model inference performed.")
+    subprocess.run([sys.executable, str(ROOT / "official/analyse.py")], cwd=ROOT, check=True)
+    print("Official tables verified from grouped counts. No model inference performed.")
 
 
 if __name__ == "__main__":

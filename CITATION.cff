@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this replication package when using the software or results."
 type: software
 license: CC-BY-NC-4.0
-version: "1.0.0"
+version: "1.1.0"
 title: "Risk-Aware Adaptive Context Selection for Spoken Dialogue State Tracking — Replication Package"
 authors:
   - family-names: "Saoungoumi Sourpele"

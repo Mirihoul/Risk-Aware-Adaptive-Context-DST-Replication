@@ -11,3 +11,8 @@ __pycache__/
 .venv/
 data/
 checkpoints/
+# Private SpokenWOZ working files
+DST_official_5budgets/
+reference_text/
+complement/
+evaluation_numerique_officielle.csv

@@ -102,7 +102,22 @@ cost among the feasible candidates on the evaluated grid.
 
 ### Supplementary official test
 
-[Official aggregate results](results/official_metrics.json) cover 1,000 dialogues. Full-history JGA was 27.449% and adaptive JGA was 27.044% (paired difference −0.405 percentage points, 95% CI [−0.605, −0.223]). Input-token savings were 25.854%. Of 4,881 reference successes, 4,772 were preserved. Gross losses (109/17,782, 0.613%) exceeded the 0.5% calibration target. There were 37 gains. The Whisper and matched-cost analyses use only the internal test subset.
+[Official aggregate results](results/official_metrics.json) cover 1,000 dialogues. Full-history JGA was 27.449% and adaptive JGA was 27.044% (paired difference −0.405 percentage points, 95% CI [−0.605, −0.223]). Input-token savings were 25.854%. Of 4,881 reference successes, 4,772 were preserved. Gross losses (109/17,782, 0.613%) exceeded the 0.5% calibration target. There were 37 gains. The Whisper comparison uses only the internal paired subset.
+
+### Official five-budget extension · 1.1.0
+
+[Reproduce the official tables](official/README.md) with the same frozen checkpoint, four forests and threshold of 0.08. The extension adds fixed budgets, matched expected cost, an offline oracle and a descriptive threshold sweep.
+
+| Budget | JGA (%) | Input tokens saved (%) | Reference successes preserved (%) |
+| --- | ---: | ---: | ---: |
+| B0 | 12.456 | 94.913 | 44.315 |
+| B1 | 15.572 | 85.152 | 55.562 |
+| B2 | 17.979 | 76.617 | 64.434 |
+| B4 | 21.584 | 61.152 | 77.750 |
+| BFULL | 27.449 | 0.000 | 100.000 |
+| Adaptive | 27.044 | 25.854 | 97.767 |
+
+At equal expected input cost the adaptive policy exceeded the four mixtures by 2.075–3.679 JGA points. The closest mixture was B4/BFULL (paired 95% interval for the advantage 1.749–2.404 points). On BFULL successes alone, adaptive savings were 10.354% and oracle savings were 18.511%. The official comparison includes all 1,000 dialogues. The internal matched-cost comparison uses 499 paired dialogues.
 
 ### Internal Test Set
 
@@ -148,9 +163,11 @@ python -m pip install -r requirements.txt
 python results/check_paper.py
 ```
 
-The command recomputes internal summary tables from archived counts, checks internal per-turn decisions and forest integrity, and prints checks for the split, calibration, paired outcomes and allocation. It does not train a model. For the official test, the JSON permits arithmetic checks only. Regenerating official predictions, token savings and bootstrap intervals requires the separate checkpoint and tokenizer. See [instructions](REPRODUCIBILITY.md) and [access details](DATA_AVAILABILITY.md).
+The command recomputes internal summary tables from archived counts, checks internal per-turn decisions and forest integrity, and prints checks for the split, calibration, paired outcomes and allocation. It does not train a model. For the official test, grouped counts support verification of all eight supplementary tables on CPU. Regenerating individual predictions requires the separate checkpoint and tokenizer. See [instructions](REPRODUCIBILITY.md) and [access details](DATA_AVAILABILITY.md).
 
-### Manuscript tables (26-page version)
+### Original manuscript tables and supplementary outputs
+
+For the new official analyses see the [1.1.0 table map](official/README.md). The numbering below follows the original 26-page manuscript.
 
 Paths in the last column identify archived outputs or inputs to the stated checks. The CPU checks leave these files unchanged.
 

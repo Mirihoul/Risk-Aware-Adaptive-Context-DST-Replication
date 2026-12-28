@@ -22,4 +22,16 @@ python evaluation/official_test.py --root "$ROOT" --work "$WORK"
 python evaluation/official_test.py --root "$ROOT" --work "$WORK" --run
 ```
 
-The first command checks reported aggregates only. The second performs preflight checks. The third runs GPU inference and writes reference_text/official_metrics.json under WORK. Keep all prediction files private. The paired percentile bootstrap uses 5,000 resamples of entire dialogues with seed 42. Independent recomputation of the token savings and bootstrap endpoints requires per-turn data. No official Whisper or matched-cost analysis was performed.
+The first command checks reported aggregates only. The second performs preflight checks. The third runs GPU inference and writes reference_text/official_metrics.json under WORK. Keep all prediction files private. The paired percentile bootstrap uses 5,000 resamples of entire dialogues with seed 42. The grouped counts in version 1.1.0 support independent recomputation of savings, intervals and matched-cost estimates. Whisper evaluation remains internal.
+
+## Five-budget extension (1.1.0)
+
+For CPU verification of the official tables, run `python official/analyse.py`. See the [table map and statistical protocol](official/README.md). For a new GPU run, use the same ROOT and a separate private WORK outside this repository. Both commands below use the pinned official test by default. Pass `--data /path/to/data.json` to each for a local copy.
+
+```bash
+python evaluation/five_budgets.py --root "$ROOT" --work "$WORK"
+python evaluation/five_budgets.py --root "$ROOT" --work "$WORK" --run
+python official/analyse.py --turns "$WORK/evaluation_numerique_officielle.csv"
+```
+
+The extension reconstructs the Kaggle procedure using the original official_test.py, its parser and its inference function. It checks the reference and adaptive results before filling the missing budgets. Rerun with the same working directory and environment to reuse completed batches. The reference_text and complement folders contain private, resumable predictions. Preserve both folders securely before resetting a Kaggle session. Only load your own trusted checkpoints and pickle files. Floating-point scores may vary at machine precision. The private audit compares actual decisions at 0.08 and grouped results across the grid.

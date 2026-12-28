@@ -36,7 +36,7 @@ def verify(d):
         point, low, high = d["paired_bootstrap_estimate_low95_high95"][key]
         check(low <= high and math.isclose(point, d[names.get(key, key)], abs_tol=1e-10), key)
     print(f"OK: {n} turns, {kept} preserved, {lost} lost, {gained} gained.")
-    print("Token totals and bootstrap bounds require separate turn-level data.")
+    print("Run python official/analyse.py to verify token totals and bootstrap bounds from grouped counts.")
 
 
 if __name__ == "__main__":
