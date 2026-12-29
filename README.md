@@ -192,6 +192,42 @@ The oracle values in Section 4.2 are checked against `results/06_oracle_diagnost
 - Archived comparison and ASR evaluation: PyTorch 2.11.0+cu130, openai-whisper 20250625 for transcription. The original tracker training environment is only partially documented. Do not substitute the CPU verification versions for training.
 - Read the [checkpoint card](models/FLAN_T5_MODEL_CARD.md) before distributing any artifact.
 
+### Download the frozen tracker for inference
+
+The [public FLAN-T5-small checkpoint and tokenizer](https://huggingface.co/Narelle1/flan-t5-small-spokenwoz-dst/tree/6afc8a06c09a92297542bc47d570184d68774cc3) are hosted separately on Hugging Face. The four Random Forest classifiers and the calibrated selection policy are in this replication repository. The model card describes the training data and terms of use.
+
+For the [official evaluation](REPRODUCIBILITY.md), run this Python snippet in a new working directory with Python 3.12 and `huggingface-hub==0.36.0`. Set `ROOT` to the printed path. The snippet downloads only the seven inference files and verifies the original weights.
+
+```python
+import hashlib
+from pathlib import Path
+from huggingface_hub import snapshot_download
+
+root = Path("DST_complet_rapide").resolve()
+checkpoint = root / "checkpoints" / "checkpoint-12288"
+for folder, files in [
+    (checkpoint, ["config.json", "generation_config.json", "model.safetensors"]),
+    (root / "tokenizer", ["tokenizer.json", "tokenizer_config.json",
+                          "special_tokens_map.json", "spiece.model"]),
+]:
+    snapshot_download(
+        repo_id="Narelle1/flan-t5-small-spokenwoz-dst",
+        revision="6afc8a06c09a92297542bc47d570184d68774cc3",
+        allow_patterns=files,
+        local_dir=folder,
+        token=False,
+    )
+    for name in files:
+        if not (folder / name).is_file():
+            raise FileNotFoundError(folder / name)
+
+with (checkpoint / "model.safetensors").open("rb") as stream:
+    digest = hashlib.file_digest(stream, "sha256").hexdigest()
+if digest != "126b82fe03cad86d75270c317fcdf688cfe7516e2d945da652fce91d39ce7248":
+    raise ValueError("Checkpoint SHA-256 mismatch")
+print(root)
+```
+
 ## 8. Data Availability and Licensing
 
 The collection and experimental artifacts are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Individual components have separate terms.
